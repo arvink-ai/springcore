@@ -5,7 +5,15 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        var context = new AnnotationConfigApplicationContext();
-        var parrot = new Parrot();
+        var context = new AnnotationConfigApplicationContext(ProjectConifg.class);
+        var parrot = context.getBean("parrot",Parrot.class);
+        System.out.println("Application info: " + context.getBean(String.class));
+        System.out.println("Application version: " + context.getBean(int.class));
+        System.out.println(parrot.getName());
+        System.out.println("Number of Parrot beans: " + context.getBeansOfType(Parrot.class).size());
+        System.out.println(context.getBean("parrot1",Parrot.class).getName());
+        System.out.println(context.getBean("parrot2",Parrot.class).getName());
+        System.out.println(context.getBean("parrot",Parrot.class).getName());
+        System.out.println("Number of Parrot beans: " + context.getBeansOfType(Parrot.class).size());
     }
 }
