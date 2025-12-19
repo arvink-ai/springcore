@@ -12,10 +12,10 @@ import java.beans.BeanProperty;
 public class ProjectConifg {
 
     @Bean
-    public Person person() {
+    public Person person(Parrot parrot1) {
         var person = new Person();
         person.setName("Ella");
-        person.setParrot(parrot());
+        person.setParrot(parrot1);
         return person;
     }
 
