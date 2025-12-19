@@ -1,8 +1,10 @@
 package io.github.arvin.ch4;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 @Component
+@Qualifier("EMAIL")
 public class EmailCommentNotificationProxy
         implements CommentNotificationProxy {
     @Override
