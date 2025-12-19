@@ -1,4 +1,4 @@
-package io.github.arvin;
+package io.github.arvin.chTwoAndThree;
 
 
 import lombok.Getter;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 @Getter
 @Setter
-class Person {
+public class Person {
     @Setter
     private String name;
 
