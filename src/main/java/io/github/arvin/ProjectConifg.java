@@ -16,12 +16,4 @@ public class ProjectConifg {
         parrot.setName("KuKu");
         return parrot;
     }
-    @Bean
-    public Person person() {
-        var person = new Person();
-        person.setName("Ella");
-        return person;
-    }
-
-
 }

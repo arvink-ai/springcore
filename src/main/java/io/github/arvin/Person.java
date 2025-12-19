@@ -11,6 +11,10 @@ import org.springframework.stereotype.Component;
 @Component
 class Person {
     private String name;
-    @Autowired
+
     private Parrot parrot;
+    @Autowired
+    public Person(Parrot parrot) {
+        this.parrot = parrot;
+    }
 }
