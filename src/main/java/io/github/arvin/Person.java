@@ -7,14 +7,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Getter
-@Setter
 @Component
 class Person {
+    @Setter
     private String name;
 
     private Parrot parrot;
+
     @Autowired
-    public Person(Parrot parrot) {
+    public void setParrot(Parrot parrot) {
         this.parrot = parrot;
     }
 }
