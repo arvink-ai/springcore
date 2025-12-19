@@ -3,6 +3,7 @@ package io.github.arvin;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Getter
@@ -10,5 +11,6 @@ import org.springframework.stereotype.Component;
 @Component
 class Person {
     private String name;
+    @Autowired
     private Parrot parrot;
 }

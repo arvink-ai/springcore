@@ -14,5 +14,8 @@ public class Main {
         System.out.println("person parrot is " + (p  == null ? "null"  : p.getName()));
         System.out.println(context.getBean(Person.class).getName());
         System.out.println("Number of Person beans: " + context.getBeansOfType(Person.class).size());
+        var bird = new Parrot();
+        bird.setName("Mimi");
+        System.out.println("Number of Parrot beans: " + context.getBeansOfType(Parrot.class).size());
     }
 }
