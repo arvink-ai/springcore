@@ -13,9 +13,8 @@ class Person {
     private String name;
 
     private Parrot parrot;
-
     @Autowired
-    public void setParrot(Parrot parrot) {
+    public Person(Parrot parrot) {
         this.parrot = parrot;
     }
 }

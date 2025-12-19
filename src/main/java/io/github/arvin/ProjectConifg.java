@@ -10,10 +10,5 @@ import java.beans.BeanProperty;
 @Configuration
 @ComponentScan(basePackages = "io.github.arvin")
 public class ProjectConifg {
-    @Bean
-    public Parrot parrot() {
-        var parrot =  new Parrot();
-        parrot.setName("KuKu");
-        return parrot;
-    }
+
 }
