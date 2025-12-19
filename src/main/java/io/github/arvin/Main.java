@@ -1,5 +1,9 @@
 package io.github.arvin;
 
+import io.github.arvin.ch4.Comment;
+import io.github.arvin.ch4.CommentService;
+import io.github.arvin.ch4.DBCommentRepository;
+import io.github.arvin.ch4.EmailCommentNotificationProxy;
 import io.github.arvin.chTwoAndThree.Parrot;
 import io.github.arvin.chTwoAndThree.Person;
 import io.github.arvin.chTwoAndThree.ProjectConfig;
@@ -8,12 +12,13 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        var context = new AnnotationConfigApplicationContext(ProjectConfig.class);
-        System.out.println("Number of Parrot beans: " + context.getBeansOfType(Parrot.class).size());
-//        var person = context.getBean(Person.class);
-//        var p = person.getParrot();
-//        System.out.println("person parrot is " + (p  == null ? "null"  : p.getName()));
-//        System.out.println(context.getBean(Person.class).getName());
-        System.out.println("Number of Person beans: " + context.getBeansOfType(Person.class).size());
+        var context =
+                new AnnotationConfigApplicationContext(
+                        ProjectConfig.class);
+        var comment = new Comment();
+        comment.setAuthor("Laurentiu");
+        comment.setText("Demo comment");
+        var commentService = context.getBean(CommentService.class);
+        commentService.publishComment(comment);
     }
 }
