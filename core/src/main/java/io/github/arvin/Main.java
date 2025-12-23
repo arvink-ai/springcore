@@ -1,9 +1,6 @@
 package io.github.arvin;
 
-import io.github.arvin.ch4.Comment;
-import io.github.arvin.ch4.CommentService;
-import io.github.arvin.ch4.DBCommentRepository;
-import io.github.arvin.ch4.EmailCommentNotificationProxy;
+import io.github.arvin.ch4.*;
 import io.github.arvin.chTwoAndThree.Parrot;
 import io.github.arvin.chTwoAndThree.Person;
 import io.github.arvin.chTwoAndThree.ProjectConfig;
@@ -20,5 +17,15 @@ public class Main {
         comment.setText("Demo comment");
         var commentService = context.getBean(CommentService.class);
         commentService.publishComment(comment);
+        var commentService2 = context.getBean(CommentService.class);
+        System.out.println(commentService == commentService2);
+        var commentRepo = context.getBean("commentPushNotificationProxy", CommentNotificationProxy.class);
+        var commentRepo2 = context.getBean("emailCommentNotificationProxy", CommentNotificationProxy.class);
+        System.out.println(commentService == commentRepo2);
+        System.out.println("Bean count: " + context.getBeanDefinitionCount());
+        var names = context.getBeanDefinitionNames();
+        for (String beanName : names) {
+            System.out.println("Bean name: " + beanName);
+        }
     }
 }
