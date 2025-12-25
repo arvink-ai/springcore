@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+</head>
+<body>
+    <h1>Products</h1>
+    <h2>View products</h2>
+    <table>
+        <tr>
+            <th>Product Name</th>
+            <th>Product Price</th>
+        </tr>
+        <tr th:each="product : ${products}">
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.price}"></td>
+    </table>
+
+    <h2>Add a product</h2>
+    <form action="/products" method="post">
+        Name:
+        <input type="text" id="name" name="name" required>
+        <br>
+        Price:
+        <input type="number" id="price" name="price" required>
+        <br>
+        <button type="submit">Add Product</button>
+    </form>
+</body>
+</html>
