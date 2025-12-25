@@ -1,0 +1,34 @@
+package io.github.arvin.skeleton.processor;
+
+import io.github.arvin.skeleton.service.LoggedUserManagementService;
+import org.springframework.stereotype.Component;
+import org.springframework.web.context.annotation.RequestScope;
+
+@Component
+@RequestScope
+public class LoginProcessor {
+    private String username;
+    private String password;
+    private final LoggedUserManagementService loggedUserManagementService;
+    public LoginProcessor(LoggedUserManagementService loggedUserManagementService) {
+        this.loggedUserManagementService = loggedUserManagementService;
+    }
+    public boolean login() {
+        String username = this.getUsername();
+        String password = this.getPassword();
+        if ("sidd".equals(username) && "password".equals(password)) {
+            loggedUserManagementService.setUsername(username);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    private String getUsername() {
+        return username;
+    }
+
+    private String getPassword() {
+        return password;
+    }
+}
