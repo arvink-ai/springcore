@@ -23,8 +23,8 @@ public class ProductsController {
     }
 
     @RequestMapping(path="/products", method = RequestMethod.POST)
-    public String addProduct(@RequestParam String name, @RequestParam double price, Model model) {
-        productService.addProduct(new Product(name, price));
+    public String addProduct(Product p, Model model) {
+        productService.addProduct(p);
         var products = productService.findAll();
         model.addAttribute("products", products);
         return "products.html";
