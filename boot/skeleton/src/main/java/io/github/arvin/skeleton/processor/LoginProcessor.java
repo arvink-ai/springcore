@@ -16,12 +16,12 @@ public class LoginProcessor {
     public boolean login() {
         String username = this.getUsername();
         String password = this.getPassword();
+        boolean loginResult = false;
         if ("sidd".equals(username) && "password".equals(password)) {
             loggedUserManagementService.setUsername(username);
-            return true;
-        } else {
-            return false;
+            loginResult = true;
         }
+        return loginResult;
     }
 
     private String getUsername() {
