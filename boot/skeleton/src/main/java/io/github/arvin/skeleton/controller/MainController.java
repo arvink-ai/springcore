@@ -16,11 +16,13 @@ public class MainController {
         this.loggedUserManagementService = loggedUserManagementService;
     }
     @RequestMapping("/main")
-    public String home(){
+    public String home(@RequestParam(value = "logout", required = false)  String logout, Model model){
         String username = loggedUserManagementService.getUsername();
-        if (username == null){
+        if(logout != null || null == username)
+        {
             return "redirect:/";
         }
+        model.addAttribute("username", username);
         return "main.html";
     }
 }

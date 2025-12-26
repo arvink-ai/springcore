@@ -18,6 +18,7 @@ public class LoginController {
     public String loginGet() {
         return "login";
     }
+
     @PostMapping("/")
     public String loginPost(@RequestParam String username,@RequestParam String password, Model model) {
         loginProcessor.setUsername(username);
@@ -26,7 +27,6 @@ public class LoginController {
         if(loggedIn) {
             return "redirect:/main";
         }
-        model.addAttribute("message", "Login failed!");
         return "login.html";
     }
 }
