@@ -6,7 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ModelAttribute;
 
 @Controller
 public class ProductsController {
@@ -19,14 +19,14 @@ public class ProductsController {
     public String viewProducts(Model model) {
         var products = productService.findAll();
         model.addAttribute("products", products);
-        return "products.html";
+        return "products";
     }
 
     @RequestMapping(path="/products", method = RequestMethod.POST)
-    public String addProduct(Product p, Model model) {
+    public String addProduct(@ModelAttribute Product p, Model model) {
         productService.addProduct(p);
         var products = productService.findAll();
         model.addAttribute("products", products);
-        return "products.html";
+        return "products";
     }
 }

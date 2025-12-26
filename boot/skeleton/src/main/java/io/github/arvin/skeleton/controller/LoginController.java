@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class LoginController {
     @GetMapping("/")
     public String loginGet() {
-        return "login.html";
+        return "login";
     }
     @PostMapping("/")
     public String loginPost(@RequestParam String username,@RequestParam String password, Model model) {
@@ -21,6 +21,6 @@ public class LoginController {
         else {
             model.addAttribute("message", "Login failed!");
         }
-        return "login.html";
+        return "login";
     }
 }
